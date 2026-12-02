@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sky Hop</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main class="wrap">
+  <header><div><p class="tag">ARCADE • CLOUD SCORES</p><h1>SKY HOP</h1><p class="muted">Tap, flap, and fly between the pipes.</p></div><div id="who" class="who">Guest</div></header>
+  <section id="auth" class="card">
+    <div class="tabs"><button class="tab selected" data-mode="login">Log in</button><button class="tab" data-mode="register">Create account</button></div>
+    <form id="authForm">
+      <label>Username<input name="username" required minlength="3" maxlength="18" autocomplete="username" placeholder="3–18 characters"></label>
+      <label>Password<input name="password" required type="password" minlength="8" maxlength="128" autocomplete="current-password" placeholder="At least 8 characters"></label>
+      <button class="primary" id="authButton">Log in</button>
+    </form><p id="authMessage" class="message" aria-live="polite"></p>
+  </section>
+  <section id="play" class="card hidden">
+    <div class="scorebar"><div><span class="muted small">CURRENT SCORE</span><strong id="score">0</strong></div><div><span class="muted small">BEST THIS SESSION</span><strong id="localBest">0</strong></div></div>
+    <div class="stage">
+      <canvas id="game" width="420" height="560" aria-label="Sky Hop game. Tap or press Space to flap."></canvas>
+      <div id="overlay" class="overlay"><h2>Ready to fly?</h2><p>Tap the button or press Space to flap.</p><button id="start" class="primary">Start playing</button></div>
+    </div>
+    <p class="hint">Controls: tap / click / Space</p><p id="gameMessage" class="message" aria-live="polite"></p>
+    <button id="logout" class="quiet">Log out</button>
+  </section>
+  <section class="card">
+    <div class="leaderHead"><div><p class="tag">GLOBAL RANKINGS</p><h2>Leaderboard</h2></div><span class="cup">🏆</span></div>
+    <ol id="leaders"><li>Loading scores…</li></ol><button id="refresh" class="quiet">Refresh</button>
+  </section>
+  <footer>Sky Hop • Scores are saved to Cloudflare D1.</footer>
+</main>
+<script src="/game.js"></script>
+</body></html>
